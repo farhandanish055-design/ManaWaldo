@@ -1,0 +1,6 @@
+node_modules/
+.env
+dist/
+server/public/images/*
+!server/public/images/.gitkeep
+.DS_Store

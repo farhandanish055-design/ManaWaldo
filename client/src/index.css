@@ -1,0 +1,227 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f1ea;
+  color: #222;
+}
+
+.app-header {
+  padding: 1rem 1.5rem;
+  background: #d92e2e;
+  color: white;
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+main {
+  padding: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.status {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 1.1rem;
+}
+.status.error {
+  color: #c0392b;
+}
+
+/* image select */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.image-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease;
+}
+.image-card:hover {
+  transform: translateY(-3px);
+}
+.image-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+.image-card-info {
+  padding: 0.6rem 0.8rem;
+}
+.image-card-info h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+}
+.image-card-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* game screen */
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.game-topbar h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+.timer {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-body {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.character-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 150px;
+}
+.character-list li {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.3rem;
+  background: white;
+}
+.character-list li.found {
+  color: #888;
+  text-decoration: line-through;
+}
+
+.image-wrapper {
+  position: relative;
+  flex: 1;
+  line-height: 0;
+}
+.puzzle-image {
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  border-radius: 8px;
+  display: block;
+}
+
+.marker {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.found-marker {
+  border: 3px solid #2ecc71;
+  box-shadow: 0 0 0 2px white inset;
+}
+.wrong-marker {
+  border: 3px solid #e74c3c;
+}
+
+.targeting-box {
+  position: absolute;
+  z-index: 10;
+}
+
+.targeting-box-square {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border: 2px dashed #ffcc00;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.targeting-box-dropdown {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 30px));
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  padding: 0.4rem;
+  min-width: 130px;
+}
+.targeting-box-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.targeting-box-dropdown li button {
+  width: 100%;
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border: none;
+  background: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.targeting-box-dropdown li button:hover {
+  background: #f0f0f0;
+}
+
+.win-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.win-modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 280px;
+}
+.win-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.win-modal input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.win-modal button {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: #d92e2e;
+  color: white;
+  cursor: pointer;
+}
+.leaderboard {
+  text-align: left;
+  padding-left: 1.2rem;
+}

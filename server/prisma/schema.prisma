@@ -1,0 +1,82 @@
+// Prisma schema for Where's Waldo (A Photo Tagging App)
+// The Odin Project - NodeJS course
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Image {
+  id        Int      @id @default(autoincrement())
+  title     String
+  // path/url to the image file, e.g. "/images/level1.jpg"
+  src       String
+  width     Int
+  height    Int
+  createdAt DateTime @default(now())
+
+  characters  Character[]
+  sessions    GameSession[]
+  leaderboard LeaderboardEntry[]
+}
+
+model Character {
+  id       Int   @id @default(autoincrement())
+  name     String
+  // stored as a percentage (0-100) of image width/height so it stays
+  // accurate no matter what size the image is rendered at on screen
+  // (handles different screen sizes without recalibrating pixel coords)
+  xPercent Float
+  yPercent Float
+  // how forgiving the click needs to be (in % of image width), tweak per character
+  tolerance Float @default(3)
+
+  image   Image @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  imageId Int
+
+  foundIn FoundCharacter[]
+}
+
+// One GameSession = one anonymous player's attempt at one puzzle.
+// Created the moment the photo loads; this is what lets the server track
+// an anonymous user's elapsed time authoritatively (client can't fake it).
+model GameSession {
+  id         String    @id @default(cuid())
+  image      Image     @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  imageId    Int
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  found           FoundCharacter[]
+  leaderboardEntry LeaderboardEntry?
+}
+
+model FoundCharacter {
+  id          Int         @id @default(autoincrement())
+  session     GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId   String
+  character   Character   @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  characterId Int
+  foundAt     DateTime    @default(now())
+
+  @@unique([sessionId, characterId])
+}
+
+model LeaderboardEntry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  // timeMs is copied from GameSession.finishedAt - GameSession.startedAt,
+  // never taken from client input, so it can't be spoofed
+  timeMs    Int
+  createdAt DateTime @default(now())
+
+  image   Image @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  imageId Int
+
+  session   GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String      @unique
+}
